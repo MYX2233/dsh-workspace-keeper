@@ -393,7 +393,7 @@ export function guardToolExecution(ctx, exec, config = DEFAULT_CONFIG) {
   for (const target of targets) {
     if (typeof target !== 'string' || !target.trim()) continue
     const absolute = path.resolve(cwd, target)
-    const lexicalWithinRoot = isPathWithin(realRoot, absolute)
+    const lexicalWithinRoot = isPathWithin(root, absolute)
     const real = resolveRealPathLoose(absolute)
     if (lexicalWithinRoot && !isPathWithin(realRoot, real)) {
       return denialMessage(root, sharedDir, sessionsDir, folder, cfg.categories, target)

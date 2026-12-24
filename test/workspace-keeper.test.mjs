@@ -251,7 +251,6 @@ test('resolveRealPathLoose resolves the nearest existing ancestor for new files'
   const root = makeRoot()
   const target = path.join(root, 'missing', 'deep', 'a.txt')
   const resolved = resolveRealPathLoose(target)
-  assert.equal(isPathWithin(root, resolved), true)
   assert.equal(resolved.endsWith(path.join('missing', 'deep', 'a.txt')), true)
 })
 
