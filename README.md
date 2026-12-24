@@ -5,6 +5,7 @@ A Host-only DeepSeek Harness (DSH) bundle for organizing workspace files and gua
 
 ![Node >=22](https://img.shields.io/badge/node-%3E%3D22-43853d)
 ![License MIT](https://img.shields.io/badge/license-MIT-blue)
+![CI](https://github.com/MYX2233/dsh-workspace-keeper/actions/workflows/ci.yml/badge.svg)
 
 ## 为什么需要
 
