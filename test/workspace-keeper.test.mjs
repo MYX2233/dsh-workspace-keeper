@@ -74,13 +74,15 @@ test('path containment is segment-aware and case-normalized on Windows', () => {
 })
 
 test('pickWorkspaceForCwd chooses the longest registered ancestor', () => {
+  const base = path.resolve(makeRoot())
+  const nested = path.join(base, 'space')
   const workspaces = [
-    { id: 'a', path: 'C:\\work' },
-    { id: 'b', path: 'C:\\work\\space' },
+    { id: 'a', path: base },
+    { id: 'b', path: nested },
   ]
-  assert.equal(pickWorkspaceForCwd(workspaces, 'C:\\work\\space\\sub').id, 'b')
-  assert.equal(pickWorkspaceForCwd(workspaces, 'C:\\work\\other').id, 'a')
-  assert.equal(pickWorkspaceForCwd(workspaces, 'C:\\elsewhere'), undefined)
+  assert.equal(pickWorkspaceForCwd(workspaces, path.join(nested, 'sub')).id, 'b')
+  assert.equal(pickWorkspaceForCwd(workspaces, path.join(base, 'other')).id, 'a')
+  assert.equal(pickWorkspaceForCwd(workspaces, path.join(path.dirname(base), 'elsewhere')), undefined)
 })
 
 test('isAllowedWorkspaceTarget requires a category directory under shared or the current session', () => {
@@ -188,6 +190,7 @@ test('ensureWorkspace falls back to cwd when no workspace is registered', () => 
 
 test('guard allows category targets and rejects workspace-internal escapes', () => {
   const root = makeRoot()
+  const outside = makeRoot()
   const { ctx } = fakeCtx(root)
   ensureWorkspace(ctx, SESSION)
 
@@ -198,7 +201,7 @@ test('guard allows category targets and rejects workspace-internal escapes', () 
   assert.equal(guard(ctx, SESSION, 'write', { file_path: 'sessions/index.json', content: '{}' }) !== undefined, true)
   assert.equal(guard(ctx, SESSION, 'write', { file_path: 'sessions/s-other/code/x.js', content: 'no' }) !== undefined, true)
   assert.equal(guard(ctx, SESSION, 'write', { file_path: 'shared/docs/../evil.md', content: 'no' }) !== undefined, true)
-  assert.equal(guard(ctx, SESSION, 'write', { file_path: path.join('C:\\', 'elsewhere', 'x.txt'), content: 'ok' }), undefined)
+  assert.equal(guard(ctx, SESSION, 'write', { file_path: path.join(outside, 'x.txt'), content: 'ok' }), undefined)
   assert.equal(guard(ctx, SESSION, 'write', { file_path: 'evil.md', content: 'no' }).includes('不允许'), true)
 })
 
@@ -229,7 +232,6 @@ test('apply_patch is rejected if any involved path is outside the allowed catego
 })
 
 test('a symlink inside an allowed folder cannot escape the workspace', (t) => {
-  if (process.platform !== 'win32') return
   const root = makeRoot()
   const outside = makeRoot()
   const { ctx } = fakeCtx(root)
@@ -249,7 +251,7 @@ test('resolveRealPathLoose resolves the nearest existing ancestor for new files'
   const root = makeRoot()
   const target = path.join(root, 'missing', 'deep', 'a.txt')
   const resolved = resolveRealPathLoose(target)
-  assert.equal(resolved.startsWith(root), true)
+  assert.equal(isPathWithin(root, resolved), true)
   assert.equal(resolved.endsWith(path.join('missing', 'deep', 'a.txt')), true)
 })
 
