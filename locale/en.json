@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Workspace Keeper",
+    "description": "Organizes DSH workspace files with shared category folders and one fixed folder per session, plus a write guard for the registered workspace."
+  }
+}

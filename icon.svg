@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Workspace Keeper">
+  <rect x="1" y="1" width="34" height="34" rx="8" fill="#e8f1ff"/>
+  <path d="M7 11.5A2.5 2.5 0 0 1 9.5 9h6l2.2 2.5h8.8A2.5 2.5 0 0 1 29 14v10.5a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 7 24.5v-13Z" fill="#2f6fed"/>
+  <path d="M7 15h22v9.5a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 7 24.5V15Z" fill="#5b93ff"/>
+  <path d="M13 20.5h10M13 24h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

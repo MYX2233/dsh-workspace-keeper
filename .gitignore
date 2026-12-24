@@ -1,0 +1,9 @@
+node_modules/
+*.tgz
+*.sha256
+coverage/
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+*.tmp
