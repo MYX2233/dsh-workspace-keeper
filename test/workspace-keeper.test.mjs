@@ -114,14 +114,16 @@ test('path containment is segment-aware and case-normalized on Windows', () => {
   }
 })
 
-test('pickWorkspaceForCwd chooses the longest registered ancestor', () => {
+test('pickWorkspaceForCwd chooses the longest registered ancestor', (t) => {
+  const base = path.resolve(makeRoot(t))
+  const nested = path.join(base, 'space')
   const workspaces = [
-    { id: 'a', path: 'C:\\work' },
-    { id: 'b', path: 'C:\\work\\space' },
+    { id: 'a', path: base },
+    { id: 'b', path: nested },
   ]
-  assert.equal(pickWorkspaceForCwd(workspaces, 'C:\\work\\space\\sub').id, 'b')
-  assert.equal(pickWorkspaceForCwd(workspaces, 'C:\\work\\other').id, 'a')
-  assert.equal(pickWorkspaceForCwd(workspaces, 'C:\\elsewhere'), undefined)
+  assert.equal(pickWorkspaceForCwd(workspaces, path.join(nested, 'sub')).id, 'b')
+  assert.equal(pickWorkspaceForCwd(workspaces, path.join(base, 'other')).id, 'a')
+  assert.equal(pickWorkspaceForCwd(workspaces, path.join(path.dirname(base), 'elsewhere')), undefined)
 })
 
 test('normalizeConfig fills defaults and rejects invalid or unknown settings', () => {
