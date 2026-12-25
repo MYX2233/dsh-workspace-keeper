@@ -1,7 +1,7 @@
 {
-  "name": "dsh-workspace-keeper",
-  "version": "0.1.0",
-  "description": "Workspace file organization for DSH: shared category folders, per-session folders, and a guard for workspace-internal writes.",
+  "name": "dsh-plugin-dsh-workspace-keeper",
+  "version": "0.1.1",
+  "description": "On-demand workspace file organization for DSH: shared category folders, per-session folders, and a hardened guard for workspace-internal writes.",
   "license": "MIT",
   "author": "MYX2233",
   "repository": {
@@ -13,9 +13,9 @@
     "url": "https://github.com/MYX2233/dsh-workspace-keeper/issues"
   },
   "keywords": [
+    "dsh-plugin",
     "deepseek-harness",
     "dsh",
-    "dsh-plugin",
     "workspace",
     "file-organization"
   ],
@@ -34,9 +34,11 @@
     "icon.svg",
     "locale/*.json",
     "docs/DETAIL.md",
+    "docs/NEXT-SESSION.md",
     "README.md",
     "LICENSE",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "test/*.mjs"
   ],
   "engines": {
     "node": ">=22",
