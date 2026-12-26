@@ -22,6 +22,8 @@ dsh-workspace-keeper
 npm install dsh-workspace-keeper
 ```
 
+正确包名已恢复为 `dsh-workspace-keeper`，但 npm 发布目前仍需完成账户的 2FA 验证；在 npm 包可用前，请从 [GitHub v0.1.1 Release](https://github.com/MYX2233/dsh-workspace-keeper/releases/tag/v0.1.1) 下载 `.tgz` 安装。
+
 源码更新后，重新加载或禁用/启用插件；若没有生效，重启 DSH。
 
 ## 目录约定
