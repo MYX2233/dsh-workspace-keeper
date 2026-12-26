@@ -14,7 +14,7 @@
 
 ## 本次刻意未做（用户选择“只改本地已安装版本”）
 
-- 已于 2026-12-26 同步到 GitHub `MYX2233/dsh-workspace-keeper`，npm 包名统一为 `dsh-plugin-dsh-workspace-keeper`。
+- 已于 2026-12-26 同步到 GitHub `MYX2233/dsh-workspace-keeper`，包名使用 `dsh-workspace-keeper`。
 - 未改动工作区已有目录（`shared/README.md`、空类别文件夹、`sessions/s-0d1ee9b2` 等保留原样）。
 - 未实现下面任何增强项。
 
@@ -76,5 +76,5 @@
 
 1. 先做“使用摩擦”还是“会话生命周期管理”？
 2. 白名单与 guided 模式是否必须显式开启（推荐是）？
-3. 是否继续沿用统一包名 `dsh-plugin-dsh-workspace-keeper`？
+3. 是否继续沿用统一包名 `dsh-workspace-keeper`？
 4. 旧会话的空目录、旧类别是否要提供手动清理命令（默认仍不自动删除）？

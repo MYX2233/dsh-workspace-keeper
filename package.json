@@ -1,5 +1,5 @@
 {
-  "name": "dsh-plugin-dsh-workspace-keeper",
+  "name": "dsh-workspace-keeper",
   "version": "0.1.1",
   "description": "On-demand workspace file organization for DSH: shared category folders, per-session folders, and a hardened guard for workspace-internal writes.",
   "license": "MIT",

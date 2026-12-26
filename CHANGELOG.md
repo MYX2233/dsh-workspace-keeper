@@ -13,7 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Added atomic `sessions/index.json` writes with temporary-file cleanup.
 - Added strict configuration validation and category-aware write suggestions.
 - Added `docs/NEXT-SESSION.md` and expanded test coverage to 24 cases.
-- Published under the npm package name `dsh-plugin-dsh-workspace-keeper`.
+- Corrected release metadata to use the canonical package name.
 
 ## [0.1.0] - 2026-12-24
 

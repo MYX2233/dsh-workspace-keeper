@@ -1,6 +1,6 @@
 # Workspace Keeper
 
-`dsh-plugin-dsh-workspace-keeper` 是一个 Host-only 的 DeepSeek Harness 插件。它在已注册工作区内按需整理文件，并约束 DSH 文件工具的写入位置。当前版本 `0.1.1`。
+`dsh-workspace-keeper` 是一个 Host-only 的 DeepSeek Harness 插件。它在已注册工作区内按需整理文件，并约束 DSH 文件工具的写入位置。当前版本 `0.1.1`。
 
 ## 解决什么问题
 
@@ -55,7 +55,7 @@
 
 ## 安装与检查
 
-- 包名：`dsh-plugin-dsh-workspace-keeper`
+- 包名：`dsh-workspace-keeper`
 - 入口：`index.js`；bundle patch：`cordis.patch.yml`
 - 图标：`icon.svg`；语言：`locale/en.json`、`locale/zh.json`
 - 验证：`node --check index.js`，`node --test test/*.test.mjs`

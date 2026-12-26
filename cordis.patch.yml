@@ -1,4 +1,4 @@
 # Inserts this bundle's Host row into the active DSH profile.
 - insert:
     - id: dsh-workspace-keeper
-      name: 'dsh-plugin-dsh-workspace-keeper'
+      name: 'dsh-workspace-keeper'

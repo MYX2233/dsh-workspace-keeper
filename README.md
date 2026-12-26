@@ -1,10 +1,10 @@
-# dsh-plugin-dsh-workspace-keeper
+# dsh-workspace-keeper
 
 为 DeepSeek Harness 提供工作区文件整理：所有已注册工作区统一使用 `shared/<类别>/` 存放通用文件、`sessions/<当前会话>/<类别>/` 存放会话文件。
 
 插件采用**按需创建**：只读会话、只调用读取工具、或被守卫拒绝的写入都不会产生任何目录、索引或 README。只有第一次获准写入时，才创建目标类别目录；只有第一次写入当前会话目录时，才创建该会话的文件夹和 `sessions/index.json`。通过 DSH 文件工具写工作区时，`write` / `edit` / `apply_patch` 只允许落到 `shared/<类别>/…` 或当前会话的 `<类别>/…`。
 
-当前版本：`0.1.1`（npm 包名 `dsh-plugin-dsh-workspace-keeper`，Host-only，无客户端 UI）。
+当前版本：`0.1.1`（npm 包名 `dsh-workspace-keeper`，Host-only，无客户端 UI）。
 
 ## 安装
 
@@ -13,13 +13,13 @@
 在 DSH 的「插件 → 添加插件」中输入包名：
 
 ```text
-dsh-plugin-dsh-workspace-keeper
+dsh-workspace-keeper
 ```
 
 也可以直接安装 npm 包：
 
 ```bash
-npm install dsh-plugin-dsh-workspace-keeper
+npm install dsh-workspace-keeper
 ```
 
 源码更新后，重新加载或禁用/启用插件；若没有生效，重启 DSH。
