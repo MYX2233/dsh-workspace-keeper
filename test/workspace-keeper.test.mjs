@@ -113,20 +113,21 @@ test('path containment is segment-aware and case-normalized on Windows', () => {
 })
 
 test('normalizeConfig fills defaults, reads volatile refs, and rejects bad values', () => {
+  const whitelistRoot = path.join(os.tmpdir(), 'wk-config-whitelist-root')
   assert.deepEqual(normalizeConfig(), DEFAULT_CONFIG)
   assert.deepEqual(normalizeConfig({
     sharedDir: ' assets ',
     categories: ['Media', 'docs'],
     slugMaxLength: 12,
     whitelistWorkspaces: { get: () => ['w1'] },
-    whitelistRoots: { get: () => ['C:\\work\\scratch'] },
+    whitelistRoots: { get: () => [whitelistRoot] },
   }), {
     sharedDir: 'assets',
     sessionsDir: 'sessions',
     categories: ['Media', 'docs'],
     slugMaxLength: 12,
     whitelistWorkspaces: ['w1'],
-    whitelistRoots: [path.resolve('C:\\work\\scratch')],
+    whitelistRoots: [path.resolve(whitelistRoot)],
   })
 
   const invalid = [
