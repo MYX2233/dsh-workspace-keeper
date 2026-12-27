@@ -10,10 +10,10 @@
 
 需要 Node.js 22+ 和 DSH `0.4.0-rc.1`。
 
-在 DSH 的「插件 → 添加插件」中安装本地包：
+在 DSH 的「插件 → 添加插件」中安装：
 
 ```text
-C:\Users\ASUS\Documents\deepseek-harness\plugins\dsh-workspace-keeper
+dsh-workspace-keeper
 ```
 
 或安装 npm 包：
