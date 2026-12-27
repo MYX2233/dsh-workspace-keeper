@@ -1,6 +1,6 @@
 {
   "name": "dsh-workspace-keeper",
-  "version": "0.1.3",
+  "version": "0.1.2",
   "description": "DSH 0.4 workspace file keeper: every workspace root is managed independently, with lazy shared/session/project folders, a hardened write guard, and a whitelist settings page.",
   "license": "MIT",
   "author": "MYX2233",
