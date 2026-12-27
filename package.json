@@ -1,7 +1,7 @@
 {
   "name": "dsh-workspace-keeper",
-  "version": "0.1.1",
-  "description": "On-demand workspace file organization for DSH: shared category folders, per-session folders, and a hardened guard for workspace-internal writes.",
+  "version": "0.1.3",
+  "description": "DSH 0.4 workspace file keeper: every workspace root is managed independently, with lazy shared/session/project folders, a hardened write guard, and a whitelist settings page.",
   "license": "MIT",
   "author": "MYX2233",
   "repository": {
@@ -24,12 +24,14 @@
   "icon": "./icon.svg",
   "exports": {
     ".": "./index.js",
+    "./client": "./client.js",
     "./package.json": "./package.json",
     "./icon": "./icon.svg",
     "./locale/*.json": "./locale/*.json"
   },
   "files": [
     "index.js",
+    "client.js",
     "cordis.patch.yml",
     "icon.svg",
     "locale/*.json",
@@ -37,20 +39,27 @@
     "docs/NEXT-SESSION.md",
     "README.md",
     "LICENSE",
-    "CHANGELOG.md",
-    "test/*.mjs"
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=22",
-    "dsh": "^0.3.0-rc.5"
+    "dsh": "^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-api-workspace-controller",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
     }
   },
   "scripts": {
-    "check": "node --check index.js",
+    "check": "node --check index.js && node --check client.js",
     "test": "node --test test/*.test.mjs"
   }
 }
