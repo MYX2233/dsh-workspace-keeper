@@ -1,6 +1,6 @@
 # Workspace Keeper
 
-`dsh-workspace-keeper` 是一个带 Web 设置页的 DeepSeek Harness 插件。它在每个已注册 Workspace 的每个根目录中按需整理文件，并约束 DSH 文件工具的写入位置。当前版本 `0.1.3`，面向 DSH `0.4.0-rc.1`。
+`dsh-workspace-keeper` 是一个带 Web 设置页的 DeepSeek Harness 插件。它在每个已注册 Workspace 的每个根目录中按需整理文件，并约束 DSH 文件工具的写入位置。当前 main 版本 `0.1.3`，面向 DSH `0.4.0-rc.1`；旧版 DSH 未适配。
 
 ## 解决什么问题
 
@@ -60,7 +60,7 @@
 
 ## 设置页与白名单
 
-插件在 `plugins.bundle.config` 槽位注册自定义设置页，关闭自动生成的表单；页面通过 DSH 的 `configForms` 服务读取、订阅并保存本插件的 live 配置，不依赖插槽未提供的 `form` 属性。
+插件在 `plugins.bundle.config` 槽位注册自定义设置页，关闭自动生成的表单；页面通过 DSH 的 `configForms` 服务读取、订阅并保存本插件的 live 配置，不依赖插槽未提供的 `form` 属性。Host 从当前运行的 DSH 安装目录自动解析 `@deepseek-ai/schemastery`，不依赖 `DSH_INSTALL_DIR` 环境变量；默认导出对象同时携带 `Config`，确保 Cordis Loader 能发布设置 schema。
 
 - **工作区白名单**：勾选整个 Workspace 完全跳过——不显示提示词、不创建目录、不拦截写入。
 - **根目录白名单**：每行一个绝对路径，按路径前缀匹配（不是 glob）；命中的根目录及其子目录完全跳过。
@@ -89,7 +89,7 @@
 
 ## 安装与检查
 
-- 包名：`dsh-workspace-keeper`；版本 `0.1.3`
+- 包名：`dsh-workspace-keeper`；当前 main 版本 `0.1.3`
 - Host 入口：`index.js`；Web 客户端：`client.js`；bundle patch：`cordis.patch.yml`
 - 图标：`icon.svg`；语言：`locale/en.json`、`locale/zh.json`
 - 验证：`node --check index.js`，`node --check client.js`，`node --test test/*.test.mjs`

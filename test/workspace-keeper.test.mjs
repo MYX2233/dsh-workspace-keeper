@@ -4,6 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 
+import * as workspaceKeeper from '../index.js'
 import {
   DEFAULT_CONFIG,
   apply,
@@ -22,6 +23,11 @@ import {
 
 const SESSION_ID = 'session-cab53244-dfac-4a5e-930c-6fd18c450fb5'
 const FOLDER = 's-cab53244_工作区_整理'
+
+test('default export carries Config for the Cordis loader', () => {
+  assert.equal(workspaceKeeper.default.Config, workspaceKeeper.Config)
+  assert.equal(workspaceKeeper.default.apply, apply)
+})
 
 function makeRoot(t, prefix = 'wk-test-') {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), prefix))

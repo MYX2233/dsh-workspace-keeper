@@ -11,7 +11,6 @@
 import fs from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
-import { pathToFileURL } from 'node:url'
 
 export const name = 'dsh-workspace-keeper'
 export const inject = [
@@ -80,13 +79,33 @@ const CATEGORY_BY_FILENAME = new Map([
   ['.env.example', 'code'],
 ])
 
-function loadSchemastery() {
-  try {
-    const anchor = path.join(process.env.DSH_INSTALL_DIR ?? process.cwd(), 'package.json')
-    return createRequire(anchor)('@deepseek-ai/schemastery')
-  } catch {
-    return null
+function schemasteryAnchors() {
+  const anchors = []
+  if (process.env.DSH_INSTALL_DIR) {
+    anchors.push(path.join(process.env.DSH_INSTALL_DIR, 'package.json'))
   }
+  const resources = process.resourcesPath
+    || path.join(path.dirname(process.execPath || ''), 'resources')
+  for (const appDir of ['app.asar', 'app']) {
+    anchors.push(path.join(resources, appDir, 'dsh', 'node_modules', '@deepseek-ai', 'dsh', 'package.json'))
+  }
+  try {
+    anchors.push(createRequire(import.meta.url).resolve('@deepseek-ai/dsh/package.json'))
+  } catch {
+    // A linked workspace checkout is outside the host's node_modules tree.
+  }
+  return anchors
+}
+
+function loadSchemastery() {
+  for (const anchor of schemasteryAnchors()) {
+    try {
+      return createRequire(anchor)('@deepseek-ai/schemastery')
+    } catch {
+      // Try the next host installation anchor.
+    }
+  }
+  return null
 }
 
 const z = loadSchemastery()
@@ -855,4 +874,4 @@ export function apply(ctx, rawConfig = {}) {
   }))
 }
 
-export default { name, inject, apply }
+export default { name, inject, Config, apply }

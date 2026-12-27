@@ -4,6 +4,7 @@
 
 - 修复设置页一直显示“正在等待设置加载…”、白名单无法编辑的问题：客户端改用 `configForms` 服务读取并订阅本插件的配置表单，不再依赖 `plugins.bundle.config` 插槽不会传入的 `form` 属性。
 - 保存按钮与白名单编辑现在会随配置表单的加载状态和可写状态更新；配置不可用时显示明确提示。
+- Host 自动从当前 DSH 安装位置解析 `@deepseek-ai/schemastery`，默认导出携带 `Config`，确保设置 schema 可由 Cordis Loader 加载。
 
 ## 0.1.2 — 2026-12-27
 
